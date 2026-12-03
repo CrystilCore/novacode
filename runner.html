@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaCode Runner</title>
+  <style>
+    @font-face { font-family: "Source Code Pro"; src: url(fonts/SourceCodeVF-Upright.otf.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: block; }
+    :root {
+      --bg: #141414; --panel: #1d1d1d; --panel-2: #262626; --line: #2e2e2e; --text: #f2f2f2; --muted: #9b9b9b;
+      --accent: #5b8cff; --accent-grad: linear-gradient(90deg, #4f8dff, #a26bff);
+      --warn: #f5c451; --error: #ff6b6b; --ok: #59d499;
+      --font: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.5 var(--font); }
+    body { display: flex; flex-direction: column; }
+    header { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); user-select: none; -webkit-user-select: none; }
+    #status { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; color: var(--muted); }
+    #status b { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+    body[data-status="running"] #dot { background: var(--ok); }
+    body[data-status="stopped"] #dot, body[data-status="failed"] #dot { background: var(--error); }
+    button { font: inherit; color: var(--text); background: var(--panel-2); border: 1.5px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    button:hover { border-color: var(--muted); }
+    button:disabled { opacity: 0.4; cursor: default; }
+    #out { flex: 1; overflow: auto; padding: 8px 12px; white-space: pre-wrap; word-break: break-word; }
+    .line { padding: 1px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+    .line.warn { color: var(--warn); }
+    .line.error { color: var(--error); }
+    .line.note { color: var(--muted); font-style: italic; }
+    .line .where { color: var(--muted); }
+    .line.asked { color: var(--muted); }
+    .line.answer { color: var(--accent); }
+    #empty { color: var(--muted); padding: 24px 0; text-align: center; }
+    form { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--panel); }
+    form[hidden] { display: none; }
+    #question { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
+    #answer { flex: 1; font: inherit; color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px; padding: 4px 8px; outline: none; }
+    #answer:focus { border-color: var(--accent); }
+  </style>
+</head>
+<body data-status="waiting">
+  <header>
+    <span id="status"><span id="dot"></span><b id="name">NovaCode Runner</b><span id="state">Waiting for a run…</span></span>
+    <button id="again" title="Run again (⌘R)" disabled>↻ Run again</button>
+    <button id="stop" title="Stop (Esc)" disabled>■ Stop</button>
+  </header>
+  <div id="out"><div id="empty">Press Run in NovaCode to start your program here.</div></div>
+  <form id="ask" hidden><span id="question"></span><input id="answer" autocomplete="off" spellcheck="false"><button type="submit">↵</button></form>
+  <script type="module" src="runner.js"></script>
+</body>
+</html>
