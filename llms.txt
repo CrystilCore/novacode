@@ -1,0 +1,8 @@
+# NovaCode
+
+> A free block editor for big Scratch projects, made by CrystilCore. It exports a vanilla .sb3 that runs on Scratch, and has its own project types too.
+
+- [Website](https://crystilcore.github.io/novacode/): what NovaCode does, and the editor for web projects
+- [Credits](https://crystilcore.github.io/novacode/CREDITS.md): everyone who made, tested and helped with NovaCode, and what it's built on
+- [Docs](https://crystilcore.mintlify.app/): installing, and the project types
+- [Downloads](https://github.com/CrystilCore/novacode-releases/releases/latest): the latest version for Mac and Windows

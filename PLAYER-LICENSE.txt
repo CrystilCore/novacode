@@ -1,0 +1,32 @@
+NovaCode Player
+MIT No Attribution
+
+Copyright (c) 2026 CrystilCore
+
+This licence is for the NovaCode player: the code NovaCode puts in every web
+page and app it exports so the project can run (player.js, and the app around
+it). Your project itself (its code, sprites and sounds) is yours, not covered
+here. NovaCode, the editor, has its own licence.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Other people's code inside the player
+-------------------------------------
+The player is built on open-source code with its own licences: TurboWarp's
+scratch-vm and scratch-render (MPL-2.0, unchanged) and Scratch's scratch-storage,
+scratch-svg-renderer and scratch-audio (BSD-3-Clause), with the small libraries
+they use. Their licences still apply to those parts; all they ask is that their
+notices stay with the files, which NOTICES.txt (beside this file) does, and that
+TurboWarp's MPL-2.0 code stays available as source (it is, at the links in
+NOTICES.txt). None of them asks you to credit anyone on screen.
